@@ -30,11 +30,6 @@ class CursosRecord extends FirestoreRecord {
   String get profesor => _profesor ?? '';
   bool hasProfesor() => _profesor != null;
 
-  // "estuantes" field.
-  double? _estuantes;
-  double get estuantes => _estuantes ?? 0.0;
-  bool hasEstuantes() => _estuantes != null;
-
   // "dias" field.
   String? _dias;
   String get dias => _dias ?? '';
@@ -45,13 +40,18 @@ class CursosRecord extends FirestoreRecord {
   String get tipoCurso => _tipoCurso ?? '';
   bool hasTipoCurso() => _tipoCurso != null;
 
+  // "estudiantes" field.
+  double? _estudiantes;
+  double get estudiantes => _estudiantes ?? 0.0;
+  bool hasEstudiantes() => _estudiantes != null;
+
   void _initializeFields() {
     _nombreCurso = snapshotData['nombreCurso'] as String?;
     _nivelCurso = snapshotData['nivelCurso'] as String?;
     _profesor = snapshotData['profesor'] as String?;
-    _estuantes = castToType<double>(snapshotData['estuantes']);
     _dias = snapshotData['dias'] as String?;
     _tipoCurso = snapshotData['tipoCurso'] as String?;
+    _estudiantes = castToType<double>(snapshotData['estudiantes']);
   }
 
   static CollectionReference get collection =>
@@ -91,18 +91,18 @@ Map<String, dynamic> createCursosRecordData({
   String? nombreCurso,
   String? nivelCurso,
   String? profesor,
-  double? estuantes,
   String? dias,
   String? tipoCurso,
+  double? estudiantes,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
       'nombreCurso': nombreCurso,
       'nivelCurso': nivelCurso,
       'profesor': profesor,
-      'estuantes': estuantes,
       'dias': dias,
       'tipoCurso': tipoCurso,
+      'estudiantes': estudiantes,
     }.withoutNulls,
   );
 
@@ -117,9 +117,9 @@ class CursosRecordDocumentEquality implements Equality<CursosRecord> {
     return e1?.nombreCurso == e2?.nombreCurso &&
         e1?.nivelCurso == e2?.nivelCurso &&
         e1?.profesor == e2?.profesor &&
-        e1?.estuantes == e2?.estuantes &&
         e1?.dias == e2?.dias &&
-        e1?.tipoCurso == e2?.tipoCurso;
+        e1?.tipoCurso == e2?.tipoCurso &&
+        e1?.estudiantes == e2?.estudiantes;
   }
 
   @override
@@ -127,9 +127,9 @@ class CursosRecordDocumentEquality implements Equality<CursosRecord> {
         e?.nombreCurso,
         e?.nivelCurso,
         e?.profesor,
-        e?.estuantes,
         e?.dias,
-        e?.tipoCurso
+        e?.tipoCurso,
+        e?.estudiantes
       ]);
 
   @override

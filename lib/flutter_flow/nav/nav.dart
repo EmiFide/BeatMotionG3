@@ -120,7 +120,18 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           path: CatalogoWidget.routePath,
           builder: (context, params) => params.isEmpty
               ? NavBarPage(initialPage: 'Catalogo')
-              : CatalogoWidget(),
+              : CatalogoWidget(
+                  categoria: params.getParam(
+                    'categoria',
+                    ParamType.String,
+                  ),
+                  categoriaRef: params.getParam<DocumentReference>(
+                    'categoriaRef',
+                    ParamType.DocumentReference,
+                    isList: true,
+                    collectionNamePath: ['categorias'],
+                  ),
+                ),
         ),
         FFRoute(
             name: PerfilWidget.routeName,
@@ -143,7 +154,21 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: EditarUsuarioWidget.routeName,
           path: EditarUsuarioWidget.routePath,
-          builder: (context, params) => EditarUsuarioWidget(),
+          asyncParams: {
+            'datosUsuario': getDoc(['users'], UsersRecord.fromSnapshot),
+          },
+          builder: (context, params) => EditarUsuarioWidget(
+            eleccionUsuario: params.getParam(
+              'eleccionUsuario',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['users'],
+            ),
+            datosUsuario: params.getParam(
+              'datosUsuario',
+              ParamType.Document,
+            ),
+          ),
         ),
         FFRoute(
           name: CursoWidget.routeName,
@@ -167,6 +192,31 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: AgregarProductoWidget.routeName,
           path: AgregarProductoWidget.routePath,
           builder: (context, params) => AgregarProductoWidget(),
+        ),
+        FFRoute(
+          name: EditarProductoWidget.routeName,
+          path: EditarProductoWidget.routePath,
+          asyncParams: {
+            'datosProducto':
+                getDoc(['productos'], ProductosRecord.fromSnapshot),
+          },
+          builder: (context, params) => EditarProductoWidget(
+            eleccionProducto: params.getParam(
+              'eleccionProducto',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['productos'],
+            ),
+            datosProducto: params.getParam(
+              'datosProducto',
+              ParamType.Document,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: CrearCursoWidget.routeName,
+          path: CrearCursoWidget.routePath,
+          builder: (context, params) => CrearCursoWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

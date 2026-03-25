@@ -12,3 +12,6 @@ export '/pages/curso/curso_widget.dart' show CursoWidget;
 export '/pages/clase/clase_widget.dart' show ClaseWidget;
 export '/pages/agregar_producto/agregar_producto_widget.dart'
     show AgregarProductoWidget;
+export '/pages/editar_producto/editar_producto_widget.dart'
+    show EditarProductoWidget;
+export '/pages/crear_curso/crear_curso_widget.dart' show CrearCursoWidget;

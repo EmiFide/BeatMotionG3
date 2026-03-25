@@ -45,6 +45,11 @@ class ProductosRecord extends FirestoreRecord {
   String get categoria => _categoria ?? '';
   bool hasCategoria() => _categoria != null;
 
+  // "categoriaRef" field.
+  DocumentReference? _categoriaRef;
+  DocumentReference? get categoriaRef => _categoriaRef;
+  bool hasCategoriaRef() => _categoriaRef != null;
+
   void _initializeFields() {
     _nombre = snapshotData['nombre'] as String?;
     _descripcion = snapshotData['descripcion'] as String?;
@@ -52,6 +57,7 @@ class ProductosRecord extends FirestoreRecord {
     _precio = castToType<double>(snapshotData['precio']);
     _activo = snapshotData['activo'] as bool?;
     _categoria = snapshotData['categoria'] as String?;
+    _categoriaRef = snapshotData['categoriaRef'] as DocumentReference?;
   }
 
   static CollectionReference get collection =>
@@ -95,6 +101,7 @@ Map<String, dynamic> createProductosRecordData({
   double? precio,
   bool? activo,
   String? categoria,
+  DocumentReference? categoriaRef,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -104,6 +111,7 @@ Map<String, dynamic> createProductosRecordData({
       'precio': precio,
       'activo': activo,
       'categoria': categoria,
+      'categoriaRef': categoriaRef,
     }.withoutNulls,
   );
 
@@ -120,7 +128,8 @@ class ProductosRecordDocumentEquality implements Equality<ProductosRecord> {
         e1?.imagenPro == e2?.imagenPro &&
         e1?.precio == e2?.precio &&
         e1?.activo == e2?.activo &&
-        e1?.categoria == e2?.categoria;
+        e1?.categoria == e2?.categoria &&
+        e1?.categoriaRef == e2?.categoriaRef;
   }
 
   @override
@@ -130,7 +139,8 @@ class ProductosRecordDocumentEquality implements Equality<ProductosRecord> {
         e?.imagenPro,
         e?.precio,
         e?.activo,
-        e?.categoria
+        e?.categoria,
+        e?.categoriaRef
       ]);
 
   @override

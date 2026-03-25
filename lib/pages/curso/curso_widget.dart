@@ -62,7 +62,16 @@ class _CursoWidgetState extends State<CursoWidget> {
               size: 30.0,
             ),
             onPressed: () async {
-              context.pop();
+              context.pushNamed(
+                HomePageWidget.routeName,
+                extra: <String, dynamic>{
+                  '__transition_info__': TransitionInfo(
+                    hasTransition: true,
+                    transitionType: PageTransitionType.fade,
+                    duration: Duration(milliseconds: 0),
+                  ),
+                },
+              );
             },
           ),
           title: Text(
@@ -123,10 +132,19 @@ class _CursoWidgetState extends State<CursoWidget> {
                                   .fontStyle,
                             ),
                       ),
-                      Icon(
-                        Icons.add_circle_outline_sharp,
-                        color: FlutterFlowTheme.of(context).primaryBackground,
-                        size: 30.0,
+                      InkWell(
+                        splashColor: Colors.transparent,
+                        focusColor: Colors.transparent,
+                        hoverColor: Colors.transparent,
+                        highlightColor: Colors.transparent,
+                        onTap: () async {
+                          context.pushNamed(CrearCursoWidget.routeName);
+                        },
+                        child: Icon(
+                          Icons.add_circle_outline_sharp,
+                          color: FlutterFlowTheme.of(context).primaryBackground,
+                          size: 30.0,
+                        ),
                       ),
                     ],
                   ),
@@ -160,7 +178,7 @@ class _CursoWidgetState extends State<CursoWidget> {
                             SliverSimpleGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 1,
                         ),
-                        crossAxisSpacing: 10.0,
+                        crossAxisSpacing: 5.0,
                         mainAxisSpacing: 10.0,
                         itemCount: staggeredViewCursosRecordList.length,
                         itemBuilder: (context, staggeredViewIndex) {
@@ -193,11 +211,11 @@ class _CursoWidgetState extends State<CursoWidget> {
                                 );
                               },
                               child: Container(
-                                width: 115.4,
-                                height: 182.24,
+                                width: MediaQuery.sizeOf(context).width * 0.455,
+                                height:
+                                    MediaQuery.sizeOf(context).height * 0.21,
                                 decoration: BoxDecoration(
-                                  color: FlutterFlowTheme.of(context)
-                                      .secondaryBackground,
+                                  color: Color(0xFFE043BB),
                                   borderRadius: BorderRadius.circular(22.0),
                                   shape: BoxShape.rectangle,
                                   border: Border.all(
@@ -211,8 +229,10 @@ class _CursoWidgetState extends State<CursoWidget> {
                                       mainAxisSize: MainAxisSize.max,
                                       children: [
                                         Container(
-                                          width: 360.99,
-                                          height: 86.8,
+                                          width: 356.72,
+                                          height: MediaQuery.sizeOf(context)
+                                                  .height *
+                                              0.1,
                                           decoration: BoxDecoration(
                                             color: Color(0xFFE043BB),
                                             borderRadius: BorderRadius.only(
@@ -234,45 +254,51 @@ class _CursoWidgetState extends State<CursoWidget> {
                                                       MainAxisSize.max,
                                                   children: [
                                                     Flexible(
-                                                      child: Text(
-                                                        valueOrDefault<String>(
-                                                          staggeredViewCursosRecord
-                                                              .nombreCurso,
-                                                          'Sin nombre del Curso',
-                                                        ),
-                                                        style:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodyMedium
-                                                                .override(
-                                                                  font:
-                                                                      GoogleFonts
-                                                                          .inter(
-                                                                    fontWeight: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodyMedium
-                                                                        .fontWeight,
-                                                                    fontStyle: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodyMedium
-                                                                        .fontStyle,
-                                                                  ),
-                                                                  color: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .primaryBackground,
-                                                                  fontSize:
-                                                                      20.0,
-                                                                  letterSpacing:
-                                                                      0.0,
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontWeight,
+                                                      child: Padding(
+                                                        padding:
+                                                            EdgeInsetsDirectional
+                                                                .fromSTEB(
+                                                                    0.0,
+                                                                    0.0,
+                                                                    0.0,
+                                                                    1.0),
+                                                        child: Text(
+                                                          valueOrDefault<
+                                                              String>(
+                                                            staggeredViewCursosRecord
+                                                                .nombreCurso,
+                                                            'Sin nombre del Curso',
+                                                          ),
+                                                          style: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .bodyMedium
+                                                              .override(
+                                                                font:
+                                                                    GoogleFonts
+                                                                        .inter(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w500,
                                                                   fontStyle: FlutterFlowTheme.of(
                                                                           context)
                                                                       .bodyMedium
                                                                       .fontStyle,
                                                                 ),
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .primaryBackground,
+                                                                fontSize: 18.0,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w500,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                              ),
+                                                        ),
                                                       ),
                                                     ),
                                                     Flexible(
@@ -284,9 +310,9 @@ class _CursoWidgetState extends State<CursoWidget> {
                                                           padding:
                                                               EdgeInsetsDirectional
                                                                   .fromSTEB(
-                                                                      20.0,
+                                                                      40.0,
                                                                       5.0,
-                                                                      0.0,
+                                                                      20.0,
                                                                       0.0),
                                                           child: FaIcon(
                                                             FontAwesomeIcons
@@ -365,7 +391,7 @@ class _CursoWidgetState extends State<CursoWidget> {
                                       mainAxisSize: MainAxisSize.max,
                                       children: [
                                         Container(
-                                          width: 359.71,
+                                          width: 359.7,
                                           height: 93.3,
                                           decoration: BoxDecoration(
                                             color: Color(0xFF1A1A2E),
@@ -418,7 +444,7 @@ class _CursoWidgetState extends State<CursoWidget> {
                                                           valueOrDefault<
                                                               String>(
                                                             staggeredViewCursosRecord
-                                                                .estuantes
+                                                                .estudiantes
                                                                 .toString(),
                                                             '0',
                                                           ),

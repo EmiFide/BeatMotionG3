@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "436675725663",
+    "project_id": "beatmotionproyectog3",
+    "storage_bucket": "beatmotionproyectog3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:436675725663:android:4f214cd0958287b2fb8eea",
+        "android_client_info": {
+          "package_name": "com.beatmotion.proyectobeatmotiong3"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "436675725663-7231r9i01in74g44gmisfij2t3jqtkmm.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.beatmotion.proyectobeatmotiong3",
+            "certificate_hash": "9bbb3186b2189ef16d8f272bdab59362c395cbb4"
+          }
+        },
+        {
+          "client_id": "436675725663-ue7p1a1rsf95o9i07aulc93ae86krpv7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBnRHAKOiKlikmCTwt67pYLJvE7cDIX2Hc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "436675725663-ue7p1a1rsf95o9i07aulc93ae86krpv7.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "436675725663-bn8hs249tb6p8ouiojhu91ib540j15pa.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.beatmotion.proyectobeatmotiong3"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
